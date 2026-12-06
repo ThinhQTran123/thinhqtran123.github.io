@@ -12,7 +12,7 @@ const PORTFOLIO = {
   profile: {
     name: "Trần Quang Thịnh",
     initials: "QT",
-    avatar: "assets/img/avatar.svg",
+    avatar: "assets/img/avatar.webp",
     title: {
       en: "Game Developer · Unity / C#",
       vi: "Lập trình viên Game · Unity / C#"
@@ -21,7 +21,7 @@ const PORTFOLIO = {
       en: "I build gameplay systems, tools and polished player experiences.",
       vi: "Tôi xây dựng hệ thống gameplay, công cụ và trải nghiệm người chơi chỉn chu."
     },
-    location: { en: "Ho Chi Minh City, Vietnam", vi: "TP. Hồ Chí Minh, Việt Nam" },
+    location: { en: "Hanoi, Vietnam", vi: "Hà Nội, Việt Nam" },
     available: true,
     email: "thinhtq12300@gmail.com",
     phone: "+84961235610",
