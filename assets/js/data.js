@@ -10,8 +10,8 @@
  */
 const PORTFOLIO = {
   profile: {
-    name: "[YOUR NAME]",
-    initials: "YN",
+    name: "Trần Quang Thịnh",
+    initials: "QT",
     avatar: "assets/img/avatar.svg",
     title: {
       en: "Game Developer · Unity / C#",
@@ -35,19 +35,21 @@ const PORTFOLIO = {
   },
 
   stats: [
-    { value: "X+", label: { en: "Years with Unity", vi: "Năm làm Unity" } },
-    { value: "X+", label: { en: "Projects", vi: "Dự án" } },
-    { value: "X", label: { en: "Shipped games", vi: "Game đã phát hành" } }
+    { value: "4", label: { en: "Years with Unity", vi: "Năm làm Unity" } },
+    { value: "13+", label: { en: "Projects", vi: "Dự án" } },
+    { value: "12", label: { en: "Shipped games", vi: "Game đã phát hành" } }
   ],
 
   about: {
     en: [
-      "Short introduction about yourself: who you are, what kind of games you love making, and what you focus on (gameplay programming, tools, optimization, multiplayer...).",
-      "Second paragraph: your background, what you are looking for, and what makes you a good teammate."
+      "I'm a mobile game developer with 4 years of experience in Unity. I have taken part in every stage of game production, from prototyping and core gameplay to store release and post-launch updates, across 13+ projects and 12 shipped games.",
+      "My main focus is programming: building gameplay systems that are clean and easy to extend, integrating and handling SDKs (ads, analytics, in-app purchases, tracking), and optimizing performance, memory and build size so games run smoothly on a wide range of devices.",
+      "I care about the product as a whole, work closely with designers and artists, and enjoy turning ideas into games that players keep coming back to."
     ],
     vi: [
-      "Giới thiệu ngắn về bản thân: bạn là ai, thích làm thể loại game nào, và tập trung vào mảng gì (lập trình gameplay, tool, tối ưu, multiplayer...).",
-      "Đoạn thứ hai: nền tảng của bạn, công việc bạn đang tìm, và điều gì khiến bạn là một đồng đội tốt."
+      "Tôi là lập trình viên game mobile với 4 năm kinh nghiệm Unity. Tôi đã tham gia đầy đủ các công đoạn sản xuất game, từ prototype, phát triển gameplay đến phát hành lên store và cập nhật sau ra mắt, qua hơn 13 dự án và 12 game đã phát hành.",
+      "Thế mạnh chính của tôi là lập trình: xây dựng hệ thống gameplay rõ ràng, dễ mở rộng; tích hợp và xử lý SDK (quảng cáo, analytics, in-app purchase, tracking); và tối ưu hiệu năng, bộ nhớ, dung lượng build để game chạy mượt trên nhiều dòng máy.",
+      "Tôi quan tâm đến sản phẩm một cách tổng thể, phối hợp chặt chẽ với designer và artist, và thích biến ý tưởng thành những game khiến người chơi muốn quay lại."
     ]
   },
 
