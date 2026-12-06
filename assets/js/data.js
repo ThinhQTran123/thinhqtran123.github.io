@@ -57,7 +57,11 @@ const PORTFOLIO = {
     { group: { en: "Engine", vi: "Engine" }, items: ["Unity", "URP"] },
     { group: { en: "Languages", vi: "Ngôn ngữ" }, items: ["C#", "C++"] },
     { group: { en: "Systems", vi: "Hệ thống" }, items: ["Gameplay Programming", "UI / UX", "AI / FSM", "Physics", "Optimization"] },
-    { group: { en: "Tools", vi: "Công cụ" }, items: ["Git", "Jira", "Visual Studio / Rider", "Blender"] }
+    { group: { en: "Tools", vi: "Công cụ" }, items: ["Git", "Jira", "Visual Studio / Rider", "Blender"] },
+    {
+      group: { en: "AI Tools", vi: "Công cụ AI" },
+      items: ["Claude", "Claude Code", { en: "AI-assisted development", vi: "Lập trình có hỗ trợ AI" }]
+    }
   ],
 
   projects: [
