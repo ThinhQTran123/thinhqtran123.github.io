@@ -628,6 +628,13 @@ ul, ol { margin: 0; padding: 0; }
 }
 .timeline__role { font-size: 1.2rem; margin-bottom: 2px; }
 .timeline__company { color: var(--muted); margin-bottom: 8px; }
+.timeline__company:has(+ .timeline__summary) { margin-bottom: 2px; }
+.timeline__summary {
+  margin-bottom: 10px;
+  color: var(--accent);
+  font: 500 0.85rem var(--font-head);
+  letter-spacing: 0.03em;
+}
 .timeline__details, .bullets {
   list-style: none;
   display: grid;
@@ -661,6 +668,7 @@ ul, ol { margin: 0; padding: 0; }
 }
 .contact h3 { font-size: clamp(1.3rem, 2vw + 0.8rem, 1.9rem); }
 .contact p { color: var(--muted); max-width: 52ch; margin-bottom: 24px; }
+.contact__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .contact__socials { justify-content: center; margin-top: 24px; }
 
 /* Footer */

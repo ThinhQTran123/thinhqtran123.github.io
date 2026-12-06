@@ -45,6 +45,7 @@
     source: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
     arrow: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
     pin: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'
   };
 
@@ -55,6 +56,11 @@
   function sectionTitle(id, index) {
     const num = String(index + 1).padStart(2, "0");
     return '<h2 class="section__title"><span class="section__num">' + num + "</span>" + esc(ui().sections[id]) + "</h2>";
+  }
+
+  // Optional crop focus for thumbnails that are not 16:9 (CSS object-position, e.g. "50% 30%").
+  function thumbStyle(p) {
+    return p.thumbPos ? ' style="object-position:' + esc(p.thumbPos) + '"' : "";
   }
 
   function socialLinks(extraClass) {
@@ -135,7 +141,7 @@
         D.projects.map((p, idx) =>
           '<article class="project card reveal">' +
             '<button type="button" class="project__btn" data-project="' + idx + '" aria-label="' + esc(ui().details) + ": " + esc(tr(p.title)) + '">' +
-              '<div class="project__thumb"><img src="' + esc(p.thumb) + '" alt="" loading="lazy" />' +
+              '<div class="project__thumb"><img src="' + esc(p.thumb) + '" alt="" loading="lazy"' + thumbStyle(p) + ' />' +
                 (p.video ? '<span class="project__play">' + icon("play") + "</span>" : "") +
               "</div>" +
               '<div class="project__body">' +
@@ -160,6 +166,7 @@
             '<span class="timeline__period">' + esc(tr(e.period)) + "</span>" +
             '<h3 class="timeline__role">' + esc(tr(e.role)) + "</h3>" +
             '<p class="timeline__company">' + esc(tr(e.company)) + "</p>" +
+            (e.summary ? '<p class="timeline__summary">' + esc(tr(e.summary)) + "</p>" : "") +
             '<ul class="timeline__details">' + (tr(e.details) || []).map((d) => "<li>" + esc(d) + "</li>").join("") + "</ul>" +
           "</li>"
         ).join("") +
@@ -173,7 +180,11 @@
       '<div class="contact card reveal">' +
         "<h3>" + esc(ui().contactTitle) + "</h3>" +
         "<p>" + esc(ui().contactText) + "</p>" +
-        (p.email ? '<a class="btn btn--primary" href="mailto:' + esc(p.email) + '">' + icon("mail") + esc(p.email) + "</a>" : "") +
+        '<div class="contact__actions">' +
+          (p.email ? '<a class="btn btn--primary" href="mailto:' + esc(p.email) + '">' + icon("mail") + esc(p.email) + "</a>" : "") +
+          (p.phone ? '<a class="btn btn--ghost" href="tel:' + esc(p.phone.replace(/\s+/g, "")) + '">' + icon("phone") + esc(p.phone) + "</a>" : "") +
+          (tr(p.cv) ? '<a class="btn btn--ghost" href="' + esc(tr(p.cv)) + '" target="_blank" rel="noopener" download>' + icon("download") + esc(ui().downloadCv) + "</a>" : "") +
+        "</div>" +
         '<div class="contact__socials">' + socialLinks("social--lg") + "</div>" +
       "</div>";
   }
@@ -215,7 +226,7 @@
     modalBody.innerHTML =
       (p.video
         ? '<div class="modal__media modal__media--video"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(p.video) + '" title="' + esc(tr(p.title)) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'
-        : '<div class="modal__media"><img src="' + esc(p.thumb) + '" alt="" /></div>') +
+        : '<div class="modal__media"><img src="' + esc(p.thumb) + '" alt=""' + thumbStyle(p) + ' /></div>') +
       '<div class="modal__content">' +
         '<div class="project__meta"><span>' + esc(ui().role) + ": " + esc(tr(p.role)) + "</span><span>" + esc(p.year) + "</span></div>" +
         '<h3 class="modal__title" id="modal-title">' + esc(tr(p.title)) + "</h3>" +
