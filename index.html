@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Game Developer Portfolio</title>
+  <meta name="description" content="Portfolio of a Unity / C# game developer: projects, skills and experience." />
+  <meta name="theme-color" content="#0a0c16" />
+
+  <!-- Open Graph: preview when the link is shared -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Game Developer Portfolio" />
+  <meta property="og:description" content="Unity / C# game developer: projects, skills and experience." />
+  <meta property="og:url" content="https://thinhqtran123.github.io/" />
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav__logo" href="#top" id="nav-logo"></a>
+
+      <ul class="nav__links" id="nav-links"></ul>
+
+      <div class="nav__actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-switch__btn" data-lang="en">EN</button>
+          <button type="button" class="lang-switch__btn" data-lang="vi">VI</button>
+        </div>
+        <button type="button" class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="hero"></section>
+
+    <section class="section container" id="about"></section>
+    <section class="section container" id="skills"></section>
+    <section class="section container" id="projects"></section>
+    <section class="section container" id="experience"></section>
+    <section class="section container" id="contact"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" id="footer"></div>
+  </footer>
+
+  <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal__inner">
+      <button type="button" class="modal__close" id="modal-close" aria-label="Close">&times;</button>
+      <div class="modal__body" id="modal-body"></div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">Please enable JavaScript to view this portfolio.</p>
+  </noscript>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
